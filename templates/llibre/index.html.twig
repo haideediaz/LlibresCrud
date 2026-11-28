@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Llibre index{% endblock %}
+
+{% block body %}
+    <h1>Llibre index</h1>
+
+    <table class="table table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Titol</th>
+                <th>Autor</th>
+                <th>Pagines</th>
+                <th>Descripcio</th>
+                <th>Llegit</th>
+                <th>DataAcabament</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for llibre in llibres %}
+            <tr>
+                <td>{{ llibre.id }}</td>
+                <td>{{ llibre.titol }}</td>
+                <td>{{ llibre.autor }}</td>
+                <td>{{ llibre.pagines }}</td>
+                <td>{{ llibre.descripcio }}</td>
+                <td>{{ llibre.llegit ? 'Yes' : 'No' }}</td>
+                <td>{{ llibre.dataAcabament ? llibre.dataAcabament|date('Y-m-d') : '' }}</td>
+                <td>
+                    <a href="{{ path('app_llibre_show', {'id': llibre.id}) }}">show</a>
+                    <a href="{{ path('app_llibre_edit', {'id': llibre.id}) }}" class="btn btn-sm btn-outline-secondary">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="8">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_llibre_new') }}" class="btn btn-primary">Create new</a>
+{% endblock %}
