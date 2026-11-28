@@ -5,6 +5,11 @@ namespace App\Entity;
 use App\Repository\LlibreRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
+
+
+
+
 
 #[ORM\Entity(repositoryClass: LlibreRepository::class)]
 class Llibre
@@ -15,12 +20,16 @@ class Llibre
     private ?int $id = null;
 
     #[ORM\Column(length: 150)]
+    #[Assert\NotBlank(message: 'El títol és obligatori')]
     private ?string $titol = null;
 
     #[ORM\Column(length: 150)]
+    #[Assert\NotBlank(message: "L'autor és obligatori")]
     private ?string $autor = null;
 
     #[ORM\Column]
+    #[Assert\NotBlank]
+    #[Assert\Positive(message: 'Les pàgines han de ser un número positiu')]
     private ?int $pagines = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
